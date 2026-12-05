@@ -3,15 +3,17 @@ const http = require('http');
 const cors = require('cors');
 const { Server } = require('socket.io');
 
-const { PORT } = require('./config');
+const { PORT, CLIENT_URL } = require('./config');
 const { COLORS } = require('./game/config');
 const { playerRooms } = require('./game/rooms');
 const { startGame, endGame } = require('./game/game');
 const { getUserFromToken } = require('./services/userService');
 
+const allowedOrigins = CLIENT_URL === '*' ? '*' : CLIENT_URL.split(',');
+
 // Server setup
 const app = express();
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 
 app.get('/', (req, res) => {
   res.send('Festő párbaj szerver fut!');
@@ -19,7 +21,7 @@ app.get('/', (req, res) => {
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: '*' },
+  cors: { origin: allowedOrigins },
 });
 
 // The player who is waiting for an opponent: { socket, userId, name, guest, color }
