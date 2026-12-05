@@ -16,4 +16,10 @@ const SERVICE_KEY = process.env.SERVICE_KEY || 'change-this-service-key';
 // How long we wait for the user service before giving up (ms)
 const USER_SERVICE_TIMEOUT = Number(process.env.USER_SERVICE_TIMEOUT) || 3000;
 
-module.exports = { PORT, USER_SERVICE_URL, SERVICE_KEY, USER_SERVICE_TIMEOUT };
+module.exports = {
+  PORT,
+  CLIENT_URL,
+  USER_SERVICE_URL,
+  SERVICE_KEY,
+  USER_SERVICE_TIMEOUT,
+};
